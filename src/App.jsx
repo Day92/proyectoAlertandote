@@ -3,17 +3,14 @@ import {obtenerPersonajes} from './services/api.js'
 import './App.css'
 
 function App() {
-
-  const [personajes, setPersonajes] = useState(0);
+  const [personajes, setPersonajes] = useState([]);
 
   useEffect(()=> {
 obtenerPersonajes().then(datos => {
-//console.log(datos); 
+console.log(datos); 
 setPersonajes(datos); 
-}
-
-)
-  })
+})
+  },[])
 
   return (
   <>
