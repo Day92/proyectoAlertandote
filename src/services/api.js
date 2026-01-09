@@ -5,7 +5,9 @@ export async function obtenerPersonajes() {
 }
 
 export async function obtenerDetalle(id) {
-	const response = await fetch("https://rickandmortyapi.com/api/character");
+	const response = await fetch(
+		`https://rickandmortyapi.com/api/character/${id}`
+	);
 	const data = await response.json();
 	return data;
 }
