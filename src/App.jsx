@@ -1,8 +1,9 @@
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { useState,useEffect } from 'react'
 import {obtenerPersonajes} from './services/api.js'
 import './App.css'
 
-function App() {
+function Vista1() {
   const [personajes, setPersonajes] = useState([]);
 
   useEffect(()=> {
@@ -25,5 +26,36 @@ setPersonajes(datos.results);
     </>
   )
 }
+
+function Vista2() {
+  const [personajes, setPersonajes] = useState([]);
+
+  useEffect(()=> {
+obtenerPersonajes().then(datos => {
+console.log(datos.results); 
+setPersonajes(datos.results); 
+})
+  },[])
+
+  return (
+  <>
+    </>
+  )
+}
+
+function App() {
+
+  return (
+  <>
+ {/* Routes */}
+      <Routes>
+        <Route path="/" element={<Vista1 />} />
+        <Route path="/about" element={<Vista2 />} />
+      </Routes>
+    </>
+  )
+}
+
+
 
 export default App
