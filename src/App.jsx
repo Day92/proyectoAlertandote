@@ -14,14 +14,17 @@ setPersonajes(datos.results);
 
   return (
   <>
+<h1 className='text-blue-500 text-6xl justify-center font-black'>lista de personajes</h1>
+  <div className='flex flex-wrap justify-center items-center p-2 bg-emerald-500 gap-8 mt-8'>
 {personajes.map(personajes => (
 
-    <div key={personajes.id} >
-    <Link to={`/personaje/${personajes.id}`}>{personajes.name}</Link>
-    <img src={personajes.image} alt={personajes.name}></img>
+    <div  className='rounded-lg ' key={personajes.id} >
+    <Link className='text-amber-50 text-2xl justify-center font-bold bg- hover:bg-sky-700' to={`/personaje/${personajes.id}`}>{personajes.name}</Link>
+    <img  className ='rounded-3xl' src={personajes.image} alt={personajes.name}></img>
     </div>
   
 ))}
+</div>
     </>
   )
 }
