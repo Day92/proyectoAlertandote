@@ -1,6 +1,6 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link,useParams } from 'react-router-dom';
 import { useState,useEffect } from 'react'
-import {obtenerPersonajes} from './services/api.js'
+import {obtenerPersonajes,obtenerDetalle} from './services/api.js'
 import './App.css'
 
 function Vista1() {
@@ -18,7 +18,7 @@ setPersonajes(datos.results);
 {personajes.map(personajes => (
 
     <div key={personajes.id} >
-    <h1>{personajes.name}</h1>
+    <Link to={`/personaje/${personajes.id}`}>{personajes.name}</Link>
     <img src={personajes.image} alt={personajes.name}></img>
     </div>
   
@@ -28,12 +28,13 @@ setPersonajes(datos.results);
 }
 
 function Vista2() {
-  const [personajes, setPersonajes] = useState([]);
+  const { id } = useParams()
+  const [detalle, setDetalle] = useState([]);
 
   useEffect(()=> {
-obtenerPersonajes().then(datos => {
-console.log(datos.results); 
-setPersonajes(datos.results); 
+    obtenerDetalle(id).then(detalle => {
+console.log(detalle); 
+//setPersonajes(datos.results); 
 })
   },[])
 
