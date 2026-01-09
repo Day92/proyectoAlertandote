@@ -18,6 +18,7 @@ setPersonajes(datos.results);
 
     <div key={personajes.id} >
     <h1>{personajes.name}</h1>
+    <img src={personajes.image} alt={personajes.name}></img>
     </div>
   
 ))}
