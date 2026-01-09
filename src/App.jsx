@@ -33,8 +33,8 @@ function Vista2() {
 
   useEffect(()=> {
     obtenerDetalle(id).then(detalle => {
-console.log(detalle); 
-//setPersonajes(datos.results); 
+    console.log(detalle); 
+    setDetalle(detalle); 
 })
   },[])
 
