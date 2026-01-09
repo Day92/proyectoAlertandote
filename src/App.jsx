@@ -8,7 +8,6 @@ function Vista1() {
 
   useEffect(()=> {
 obtenerPersonajes().then(datos => {
-console.log(datos.results); 
 setPersonajes(datos.results); 
 })
   },[])
@@ -33,13 +32,19 @@ function Vista2() {
 
   useEffect(()=> {
     obtenerDetalle(id).then(detalle => {
-    console.log(detalle); 
     setDetalle(detalle); 
 })
-  },[])
+  },[id])
 
   return (
   <>
+
+<h1>{detalle.name}</h1>
+<h2>{detalle.status}</h2>
+<h2>{detalle.species}</h2>
+<h2>{detalle.type}</h2>
+
+<img src={detalle.image} alt={detalle.name}></img>
     </>
   )
 }
