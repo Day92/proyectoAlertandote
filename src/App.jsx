@@ -7,14 +7,20 @@ function App() {
 
   useEffect(()=> {
 obtenerPersonajes().then(datos => {
-console.log(datos); 
-setPersonajes(datos); 
+console.log(datos.results); 
+setPersonajes(datos.results); 
 })
   },[])
 
   return (
   <>
+{personajes.map(personajes => (
 
+    <div key={personajes.id} >
+    <h1>{personajes.name}</h1>
+    </div>
+  
+))}
     </>
   )
 }
