@@ -41,13 +41,18 @@ function Vista2() {
 
   return (
   <>
+ <h1 className='text-blue-500 text-6xl justify-center font-mono'>Detalle de {detalle.name}</h1>
+<div className='flex justify-center items.center bg-emerald-400 mt-8 rounded-3xl'>
+ <div className='flex items-center gap-32'>
+<div className='flex flex-col'>
+<h1 className='text-amber-50 text-2xl justify-center font-bold'>{detalle.name}</h1>
+<h2 className='text-amber-50 text-2xl justify-center font-bold'>{detalle.status}</h2>
+<h2 className='text-amber-50 text-2xl justify-center font-bold'>{detalle.species}</h2>
+</div>
 
-<h1>{detalle.name}</h1>
-<h2>{detalle.status}</h2>
-<h2>{detalle.species}</h2>
-<h2>{detalle.type}</h2>
-
-<img src={detalle.image} alt={detalle.name}></img>
+<img className ='rounded-3xl' src={detalle.image} alt={detalle.name}></img>
+</div> 
+</div>
     </>
   )
 }
