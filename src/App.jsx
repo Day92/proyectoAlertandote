@@ -50,7 +50,7 @@ function App() {
  {/* Routes */}
       <Routes>
         <Route path="/" element={<Vista1 />} />
-        <Route path="/about" element={<Vista2 />} />
+        <Route path="/personaje/:id" element={<Vista2 />} />
       </Routes>
     </>
   )
